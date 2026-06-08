@@ -1,0 +1,21 @@
+[package]
+name = "minno"
+version = "0.1.0"
+edition = "2021"
+authors = ["Minno Contributors"]
+description = "A lightweight TUI text editor for Termux, inspired by GNU Nano"
+license = "MIT"
+readme = "README.md"
+keywords = ["editor", "tui", "terminal", "nano", "termux"]
+categories = ["text-editors", "command-line-utilities"]
+
+[dependencies]
+crossterm = "0.28"
+unicode-width = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
